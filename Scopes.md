@@ -32,4 +32,11 @@ Example of lambdas and lexical scopes:
 ```
 
 ## Dynamic Scope
-Sl-sh also supports dynamic scoping via the ```dyn``` builtin.  By creating a dynamic scope the dynamic binding(s) will take precedent over any other bindings while they are in scope.  This applies to anything called indirectly as well (i.e. the stdout variable could be overwritten for all code called while dynamic binding is in force.
+Sl-sh also supports dynamic scoping via the ```dyn``` builtin.  By creating a dynamic scope the dynamic binding(s) will take precedent over any other bindings while they are in scope.  This applies to anything called indirectly as well (i.e. the \*stdout\* variable could be overwritten for all code called while dynamic binding is in force.  Calls to ```dyn``` can be nested and binding will be replaced as inner ```dyn```s exit.  Dynamic scope is intended for special cases and is not ergonomic to use for multiple bindings at once (would require nested ```dyn``` forms).
+
+Example:
+```lisp
+(defn test-dyn-fn () (print \"Print dyn out\"))
+(dyn '*stdout* (open \"/tmp/sl-sh.dyn.test\" :create :truncate) (progn (test-dyn-fn)))
+(test::assert-equal \"Print dyn out\" (read-line (open \"/tmp/sl-sh.dyn.test\" :read)))
+```
