@@ -1,11 +1,13 @@
 # sl-sh scoping rules
 
 ## Namespaces
-A namespace is a named scope.  It will inherit the ```:root``` namespace and include any other symbols that are imported from another namespace (via the ns-import form).  It will be the basis for any scopes created via a lambda while it is current.  Namespaces will only have ```:root``` symbols, symbols imported via ns-import and symbols defined at the root of the namespace (via def or one of it's macros- defn/defq).  Changing a namespace (via ns-create or ns-enter) will also cause all symbols from the previous namespace to be hidden.
+A namespace is a named global scope, all namespaces are layered on top of the root namespace (which contains all the core symbols).
+A namespace can export symbols via the ns-export form and import another namespaces symbols via ns-import (no need to import the root
+namespace).  Any binding created with the ```def``` form or one of it's derivatives (```defn```, ```defmacro```) will be interned in the
+current namespace (note this is determined lexically so using def in a lambda will but the symbol in the namespace where the lambda is defined not where it is called).
+See https://sstanfield.github.io/slsh/#Namespace%20forms-body for the namespace form docs.
 
-Symbols in a namespace can be accessed from another namespace via a "long name", for instance the ```sym``` symbol in the ```:example``` namespace can be accessed as ```:example:sym``` from any namespace even if not imported.
-
-When writing macros intended to be expanded in other namespaces then using the long name is recommended to avoid potential symbol not found issues if the target namespace did not import an expected symbol (```:root``` will be in all namespaces but only ```:root```, not even ```:core``` is auto imported).
+Symbols in a namespace can be accessed from another namespace via a "long name", for instance the ```sym``` symbol in the ```example``` namespace can be accessed as ```example::sym``` from any namespace even if not imported.
 
 NOTE: The symbols in a namespace can only be written to (or added) from within the namespace.
 NOTE: that shell environment variables are not effected by namespace changes, just lisp symbols.
