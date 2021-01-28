@@ -19,8 +19,8 @@ Chars are read using #\x format (for instance 'S' would be #\S). Char supports t
 - #\linefeed: linefeed
 - #\return: carriage return
 - #\backspace: backspace
-- \xnn: the 7 bit ascii code (up to 7F) as two hex digits
-- \u{nnnn} or \unnnn: the unicode scalar with the value (in hex) of nnnn up to 4 bytes
+- #\xnn: the 7 bit ascii code (up to 7F) as two hex digits
+- #\u{nnnn} or \unnnn: the unicode scalar with the value (in hex) of nnnn up to 4 bytes
 
 ## Reader macros
 Are supported- add details.
@@ -34,3 +34,9 @@ Comment to end of line with the ; character.
 Block comment with #|...|# these can be multiline and can be embedded.
 
 ## Builtin macros under the \# key
+- #|: start block comment
+- #\: character
+- #<: unreadable, this will error out- used to print things that can not be read back in
+- #(: read a vector instead of a list (terminates with ')')
+- #t: true
+- #.: evaluates the next form and replaces itself with that evaluation
