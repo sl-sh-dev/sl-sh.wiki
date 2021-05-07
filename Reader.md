@@ -39,11 +39,11 @@ Block comment with #|...|# these can be multiline and can be embedded.
 Comment out (read and throwaway) s-expression with #;.  If the sexp after #; is not readable then it will raise an error.  Will call reader macros in order to read the sexp.
 
 ## Builtin macros under the \# key
-- #|: start block comment
-- #\\: character
-- #<: unreadable, this will error out- used to print things that can not be read back in
-- #(: read a vector instead of a list (terminates with ')')
-- #t: true
-- #.: evaluates the next form and replaces itself with that evaluation
-- #;: read and discard the next sexp (will be an error if the sexp can not be read)
-- #"_: read a string literal (see above)
+- #| start block comment
+- #\\ character
+- #< unreadable, this will error out- used to print things that can not be read back in
+- #( read a vector instead of a list (terminates with ')')
+- #t true
+- #. evaluates the next form and replaces itself with that evaluation
+- #; read and discard the next sexp (will be an error if the sexp can not be read)
+- #"_ read a string literal (see above)
