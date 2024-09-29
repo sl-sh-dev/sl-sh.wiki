@@ -19,7 +19,10 @@ To use comp-time to build a macro that captures local state:
 (comp-time (let (x 1) (def  xx (macro () (inc! x) x))))
 ``` 
 
+- when in doubt copy hy! their docs are great. https://hylang.org/hy/doc/v1.0.0/tutorial
+
 + Quick Start Guide
+  - very simple lisp syntax guide (like hy)
   - Literals
   - Basic operations
   - Functions, classes, and modules
