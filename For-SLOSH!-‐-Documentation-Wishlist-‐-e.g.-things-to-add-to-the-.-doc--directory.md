@@ -11,7 +11,11 @@
     (prn (myinc))                                                                                                                                                                                                                                    
     (prn (myinc)))
 ;; => "2222"                                                                                                                                                                                                                               
-```        
+```       
+To use comp-time to build a macro that captures local state:
+```slosh
+(comp-time (let (x 1) (def  xx (macro () (inc! x) x))))
+``` 
 
 + Quick Start Guide
   - Literals
