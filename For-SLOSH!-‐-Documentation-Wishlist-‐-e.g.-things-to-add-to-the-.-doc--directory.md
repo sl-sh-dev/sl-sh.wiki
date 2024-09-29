@@ -1,7 +1,7 @@
-+ errors.md
+## errors.md
   - add on-raised-error to documentation.
 
-+ comptime
+## comptime
  - explain what comptime is used for:
 This won't compile, the macro (def macro) uses comp-time and x will not exist yet.
 ```slosh                                                                                                                                                                                                                                             
@@ -21,7 +21,7 @@ To use comp-time to build a macro that captures local state:
 
 - when in doubt copy hy! their docs are great. https://hylang.org/hy/doc/v1.0.0/tutorial
 
-+ Quick Start Guide
+## Quick Start Guide
   - very simple lisp syntax guide (like hy)
   - Literals
   - Basic operations
@@ -29,7 +29,7 @@ To use comp-time to build a macro that captures local state:
   - Macros
   - note when a macro closes over a variable in the outer scope
 
-+ need basic data types page:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+## need basic data types page:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
   - char/char literal                                                                                                                                                                                                                                  
   - bytes                                                                                                                                                                                                                                              
   - vec                                                                                                                                                                                                                                                
