@@ -1,3 +1,6 @@
+## why? / motivation
+- need a motivation section.
+
 ## scopes and namespaces
 - need an article on scopes: https://github.com/sl-sh-dev/sl-sh/wiki/Scopes
 
