@@ -1,6 +1,18 @@
 + errors.md
   - add on-raised-error to documentation.
 
++ comptime
+ - explain what comptime is used for:
+
+```slosh                                                                                                                                                                                                                                             
+(let (x 2)                                                                                                                                                                                                                                           
+····(defmacro myinc () `(inc! x) 'x)                                                                                                                                                                                                                 
+····(prn (myinc))                                                                                                                                                                                                                                    
+····(prn (myinc))                                                                                                                                                                                                                                    
+····(prn (myinc))                                                                                                                                                                                                                                    
+····(prn (myinc)))                                                                                                                                                                                                                                   
+```        
+
 + Quick Start Guide
   - Literals
   - Basic operations
