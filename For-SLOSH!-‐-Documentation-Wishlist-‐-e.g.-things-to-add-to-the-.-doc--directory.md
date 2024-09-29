@@ -3,6 +3,7 @@
 
 + comptime
  - explain what comptime is used for:
+This won't compile, the macro (def macro) uses comp-time and x will not exist yet.
 ```slosh                                                                                                                                                                                                                                             
 (let (x 2)                                                                                                                                                                                                                                           
     (defmacro myinc () `(inc! x) 'x)                                                                                                                                                                                                                 
@@ -12,6 +13,7 @@
     (prn (myinc)))
 ;; => "2222"                                                                                                                                                                                                                               
 ```       
+Something like this can be used to achieve captures with macros.
 To use comp-time to build a macro that captures local state:
 ```slosh
 (comp-time (let (x 1) (def  xx (macro () (inc! x) x))))
