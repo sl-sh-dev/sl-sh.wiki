@@ -3,7 +3,6 @@
 
 + comptime
  - explain what comptime is used for:
-
 ```slosh                                                                                                                                                                                                                                             
 (let (x 2)                                                                                                                                                                                                                                           
     (defmacro myinc () `(inc! x) 'x)                                                                                                                                                                                                                 
