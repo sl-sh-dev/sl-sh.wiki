@@ -4,6 +4,9 @@
 ## add a section on
   - how function defintion calling works
 
+## continuations!
+  - some fun examples
+
 ## comptime and macros section
  - explain what comptime is used for:
 This won't compile, the macro (def macro) uses comp-time and x will not exist yet.
