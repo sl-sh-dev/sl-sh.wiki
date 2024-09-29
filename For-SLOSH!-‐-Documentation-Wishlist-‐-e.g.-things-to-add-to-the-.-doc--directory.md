@@ -1,7 +1,10 @@
 ## errors.md
   - add on-raised-error to documentation.
 
-## comptime
+## add a section on
+  - how function defintion calling works
+
+## comptime and macros section
  - explain what comptime is used for:
 This won't compile, the macro (def macro) uses comp-time and x will not exist yet.
 ```slosh                                                                                                                                                                                                                                             
@@ -35,3 +38,6 @@ To use comp-time to build a macro that captures local state:
   - vec                                                                                                                                                                                                                                                
   - numbers / number literals                                                                                                                                                                                                                          
   - boolean literals 
+
+## iterators
+  - how to write custom iterators
