@@ -6,11 +6,12 @@
 
 ```slosh                                                                                                                                                                                                                                             
 (let (x 2)                                                                                                                                                                                                                                           
-····(defmacro myinc () `(inc! x) 'x)                                                                                                                                                                                                                 
-····(prn (myinc))                                                                                                                                                                                                                                    
-····(prn (myinc))                                                                                                                                                                                                                                    
-····(prn (myinc))                                                                                                                                                                                                                                    
-····(prn (myinc)))                                                                                                                                                                                                                                   
+    (defmacro myinc () `(inc! x) 'x)                                                                                                                                                                                                                 
+    (prn (myinc))                                                                                                                                                                                                                                    
+    (prn (myinc))                                                                                                                                                                                                                                    
+    (prn (myinc))                                                                                                                                                                                                                                    
+    (prn (myinc)))
+;; => "2222"                                                                                                                                                                                                                               
 ```        
 
 + Quick Start Guide
