@@ -57,3 +57,10 @@ To use comp-time to build a macro that captures local state:
 ## how do redirects work?
 - should be in a "shell" article.
 - need to document syntactic sugar.
+
+## NEW reader and redirect syntax
+instead of (sh "wc" "-l")
+we have $(wc -l)
+(def v "foo")
+$(echo ~foo)
+$(echo ~v)
